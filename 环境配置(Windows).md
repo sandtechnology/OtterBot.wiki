@@ -18,7 +18,7 @@
 ## MySQL
 
 可使用Mariadb**或**MySQL，Mariadb是MySQL的开源分支，更易于使用
-配置过程按安装程序操作即可（千万记得开启Networking，**开启UTF-8！**不要开Remote access，记住你设置的Password！）
+配置过程按安装程序提示操作即可，记得开启Networking（如果有），**开启UTF-8！**，不要开Remote access，记住你设置的Password！
 
 - Mariadb(推荐): <https://mirrors.aliyun.com/mariadb/mariadb-10.8.2/winx64-packages/mariadb-10.8.2-winx64.msi>
 （如果显示找不到，请打开<https://mirrors.aliyun.com/mariadb/>找版本号为10的文件夹进入，然后按上述链接进入对应下载目录，下载.msi结尾文件即可）
