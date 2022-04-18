@@ -1,15 +1,14 @@
-# 环境安装
-
-版本 v1.1
+# Windows 下的环境配置
 
 需求系统：Windows 64位系统
 
 本环境配置不含 nginx，如果需要转发可自行探索 <https://nginx.org/en/download.html>
+
 本环境配置不含 ASGI 服务器转发，如果需要可自行查看 <https://github.com/Bluefissure/OtterBot/wiki/%E6%B5%8B%E8%AF%95%E9%83%A8%E7%BD%B2>
 
 ## 安装一个趁手的编辑器
 
-推荐 VsCode，其他你用着觉得趁手的也可以
+推荐 [VsCode](https://code.visualstudio.com/Download)，其他你用着觉得趁手的也可以
 
 ## RabbitMQ
 
@@ -29,7 +28,7 @@
 - 从 <https://github.com/X-Lucifer/winredis/releases/tag/6.2.6> 下载 `redis-6.2.6-cygwin.exe` 或 `redis-6.2.6-msys2.exe` 并打开安装
 - 安装后启动 Redis 服务
 
-## Python 环境
+## Python
 
 - 打开 cmd
 - 安装 Python 3.7.9 （<https://www.python.org/ftp/python/3.7.9/python-3.7.9-amd64.exe>）
@@ -42,7 +41,7 @@
 - 解压，打开cmd并cd到解压目录
 - 创建虚拟环境：`virtualenv venv-ffxivbot-37`
 - 进入虚拟环境：`.\venv-ffxivbot-37\Scripts\activate`
-- 现在你的命令行应该有一个 `(venv-ffxivbot-37)` 的前缀，以后在启动时都需要先进入虚拟环境再启动，可创建包含上述命令的bat快速启动
+- 现在你的命令行应该有一个 `(venv-ffxivbot-37)` 的前缀，以后在启动时都需要先进入虚拟环境再启动，可自行研究创建包含上述指向脚本文件的内容快速启动獭窝
 - 打开 `requirements.txt` 删除 `uswgi` 那行依赖，并将 `feedparser` 的依赖的 `==` 改成 `>=`
 - 安装依赖：`pip install -r requirements.txt`
 - 安装余下獭爹没提到的依赖：`pip install selenium`
