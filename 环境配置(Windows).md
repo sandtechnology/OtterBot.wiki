@@ -70,6 +70,22 @@ default-character-set = utf8mb4
 - 安装依赖：`pip install -r requirements.txt`
 - 安装余下獭爹没提到的依赖：`pip install selenium`
 - 完成！请按 <https://github.com/Bluefissure/OtterBot/wiki/%E7%8E%AF%E5%A2%83%E9%85%8D%E7%BD%AE#%E9%A1%B9%E7%9B%AE%E9%85%8D%E7%BD%AE%E4%BF%AE%E6%94%B9> 继续配置操作
+- 在导入数据操作中貌似因为cmd不支持通配符无法正常导入 所以给出指令集合如下：
+```
+python manage.py loaddata db\Boss.json
+python manage.py loaddata db\Job.json
+python manage.py loaddata db\LuckData.json
+python manage.py loaddata db\Monster.json
+python manage.py loaddata db\PlotQuest.json
+python manage.py loaddata db\Quest.json
+python manage.py loaddata db\Screen.json
+python manage.py loaddata db\Server.json
+python manage.py loaddata db\SorryGIF.json
+python manage.py loaddata db\Territory.json
+python manage.py loaddata db\TreasureMap.json
+python manage.py loaddata db\Weather.json
+python manage.py loaddata db\WeatherRate.json
+```
 - 完成后请看 <https://github.com/Bluefissure/OtterBot/wiki/%E6%B5%8B%E8%AF%95%E9%83%A8%E7%BD%B2> 进行部署
 
 ## 提示
