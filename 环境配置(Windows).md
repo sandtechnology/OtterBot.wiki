@@ -1,0 +1,57 @@
+# 环境安装
+
+版本 v1.1
+
+需求系统：Windows 64位系统
+
+本环境配置不含 nginx，如果需要转发可自行探索 <https://nginx.org/en/download.html>
+本环境配置不含 ASGI 服务器转发，如果需要可自行查看 <https://github.com/Bluefissure/OtterBot/wiki/%E6%B5%8B%E8%AF%95%E9%83%A8%E7%BD%B2>
+
+## 安装一个趁手的编辑器
+
+推荐 VsCode，其他你用着觉得趁手的也可以
+
+## RabbitMQ
+
+- 安装 ErLang 环境: <https://github.com/erlang/otp/releases/tag/OTP-24.3.3> （下载 win64_xxx.exe 安装）
+- 安装 RabbitMQ: <https://github.com/rabbitmq/rabbitmq-server/releases/tag/v3.9.15>（下载 .exe 安装）
+
+## Mysql
+
+可使用Mysql或Mariadb（下载.msi结尾的即可）
+配置过程按安装程序操作即可（千万记得开启Networking，不要开Remote access，记住你设置的Password！）
+
+- Mysql: <https://mirrors.tuna.tsinghua.edu.cn/mysql/downloads/MySQL-8.0/>
+- Mariadb: <https://mirrors.aliyun.com/mariadb/mariadb-10.8.2/winx64-packages/>
+
+## Redis
+
+- 从 <https://github.com/X-Lucifer/winredis/releases/tag/6.2.6> 下载 `redis-6.2.6-cygwin.exe` 或 `redis-6.2.6-msys2.exe` 并打开安装
+- 安装后启动 Redis 服务
+
+## Python 环境
+
+- 打开 cmd
+- 安装 Python 3.7.9 （<https://www.python.org/ftp/python/3.7.9/python-3.7.9-amd64.exe>）
+- 配置 Python 环境变量，在Path变量加入安装路径下的Scripts文件夹
+- 配置镜像源：`pip config set global.index-url https://pypi.tuna.tsinghua.edu.cn/simple`
+- 安装Py虚拟环境：`python -m pip install --user virtualenv`
+- 安装Py虚拟环境封装：`python -m pip install --user virtualenvwrapper`
+- 重启 cmd
+- 从Github下载獭窝文件：<https://github.com/Bluefissure/OtterBot/archive/refs/heads/master.zip>（或使用fastgit加速下载）
+- 解压，打开cmd并cd到解压目录
+- 创建虚拟环境：`virtualenv venv-ffxivbot-37`
+- 进入虚拟环境：`.\venv-ffxivbot-37\Scripts\activate`
+- 现在你的命令行应该有一个 `(venv-ffxivbot-37)` 的前缀，以后在启动时都需要先进入虚拟环境再启动，可创建包含上述命令的bat快速启动
+- 打开 `requirements.txt` 删除 `uswgi` 那行依赖，并将 `feedparser` 的依赖的 `==` 改成 `>=`
+- 安装依赖：`pip install -r requirements.txt`
+- 安装余下獭爹没提到的依赖：`pip install selenium`
+- 完成！请按 <https://github.com/Bluefissure/OtterBot/wiki/%E7%8E%AF%E5%A2%83%E9%85%8D%E7%BD%AE#%E9%A1%B9%E7%9B%AE%E9%85%8D%E7%BD%AE%E4%BF%AE%E6%94%B9> 继续配置操作
+- 完成后请看 <https://github.com/Bluefissure/OtterBot/wiki/%E6%B5%8B%E8%AF%95%E9%83%A8%E7%BD%B2> 进行部署
+
+## 提示
+
+- 在启动Pika Consumer时，一样**需要**进入虚拟环境下操作，且py脚本路径为 `ffxivbot\pika_rabbit.py`，所以启动命令为 `python ffxivbot\pika_rabbit.py`
+- 机器人配置可以使用已有的配置 修改端口和IP即可
+- 你可以在后台直接添加机器人（编辑QQ_bot表）
+- 如果发现 /quest 返回的内容只有链接，请开启文本兼容（/bot txt）
