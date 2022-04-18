@@ -15,15 +15,17 @@
 - 安装 ErLang 环境: <https://github.com/erlang/otp/releases/tag/OTP-24.3.3> （下载 win64_xxx.exe 安装）
 - 安装 RabbitMQ: <https://github.com/rabbitmq/rabbitmq-server/releases/tag/v3.9.15>（下载 .exe 安装）
 
-## Mysql
+## MySQL
 
-可使用Mysql或Mariadb（下载.msi结尾的即可）
-配置过程按安装程序操作即可（千万记得开启Networking，**开启UTF8！**不要开Remote access，记住你设置的Password！）
+可使用Mariadb**或**MySQL，Mariadb是MySQL的开源分支，更易于使用
+配置过程按安装程序操作即可（千万记得开启Networking，**开启UTF-8！**不要开Remote access，记住你设置的Password！）
 
-- Mariadb: <https://mirrors.aliyun.com/mariadb/mariadb-10.8.2/winx64-packages/>
-- Mysql: <https://mirrors.tuna.tsinghua.edu.cn/mysql/downloads/MySQL-8.0/>
+- Mariadb(推荐): <https://mirrors.aliyun.com/mariadb/mariadb-10.8.2/winx64-packages/mariadb-10.8.2-winx64.msi>
+（如果显示找不到，请打开<https://mirrors.aliyun.com/mariadb/>找版本号为10的文件夹进入，然后按上述链接进入对应下载目录，下载.msi结尾文件即可）
+- MySQL: <https://mirrors.ustc.edu.cn/mysql-ftp/Downloads/MySQLInstaller/mysql-installer-community-8.0.28.0.msi>
+（如果显示找不到，请在<https://mirrors.ustc.edu.cn/mysql-ftp/Downloads/MySQLInstaller/>下载mysql-installer-community开头，.msi结尾的，中间的版本8.0开头的文件）
 
-如果在安装过程中没有看见UTF8的选择，可打开 my.ini 找到以下字段进行配置：
+如果在安装过程中没有看见UTF-8的选择，可打开 `my.ini` 找到以下字段进行配置：
 
  在`[client]`下添加
  ```
@@ -45,7 +47,14 @@ default-character-set = utf8mb4
  character_set_server  = utf8mb4
  collation_server      = utf8mb4_unicode_ci
 ```
-**（`my.ini`一般位于安装目录的`data`文件夹下 配置完毕后请重启对应数据库服务）**
+
+**（对于Mariadb，`my.ini`一般位于安装目录的`data`文件夹下）**
+
+**（对于Mysql，`my.ini`一般位于`%programdata%/mysql`文件夹的`MySQL Server x.x`目录下）**
+
+**（配置完毕后打开任务管理器在服务重新启动对应数据库服务，服务名为Mariadb或Mysql开头的服务）**
+
+**（如果服务重启后无法启动，请检查配置文件是否以ANSI或GBK格式保存且没有```字符！）**
 
 ## Redis
 
@@ -75,21 +84,9 @@ default-character-set = utf8mb4
 ```
 python manage.py loaddata db/*.json; # 通过Django导入数据库 文件
 ```
-**数据操作中貌似因为cmd不支持通配符无法正常导入 所以请执行以下指令替代：**
+**数据操作中貌似因为cmd不支持通配符无法正常导入 所以请执行以下指令替代（这是一行，请复制完全）：**
 ```
-python manage.py loaddata db\Boss.json
-python manage.py loaddata db\Job.json
-python manage.py loaddata db\LuckData.json
-python manage.py loaddata db\Monster.json
-python manage.py loaddata db\PlotQuest.json
-python manage.py loaddata db\Quest.json
-python manage.py loaddata db\Screen.json
-python manage.py loaddata db\Server.json
-python manage.py loaddata db\SorryGIF.json
-python manage.py loaddata db\Territory.json
-python manage.py loaddata db\TreasureMap.json
-python manage.py loaddata db\Weather.json
-python manage.py loaddata db\WeatherRate.json
+python manage.py loaddata db\Boss.json db\Job.json db\LuckData.json db\Monster.json db\PlotQuest.json db\Quest.json db\Screen.json db\Server.json db\SorryGIF.json db\Territory.json db\TreasureMap.json db\Weather.json db\WeatherRate.json
 ```
 - 完成配置操作后请看 <https://github.com/Bluefissure/OtterBot/wiki/%E6%B5%8B%E8%AF%95%E9%83%A8%E7%BD%B2> 进行部署
 
