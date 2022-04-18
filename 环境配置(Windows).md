@@ -20,6 +20,9 @@
 可使用Mysql或Mariadb（下载.msi结尾的即可）
 配置过程按安装程序操作即可（千万记得开启Networking，**开启UTF8！**不要开Remote access，记住你设置的Password！）
 
+- Mariadb: <https://mirrors.aliyun.com/mariadb/mariadb-10.8.2/winx64-packages/>
+- Mysql: <https://mirrors.tuna.tsinghua.edu.cn/mysql/downloads/MySQL-8.0/>
+
 如果在安装过程中没有看见UTF8的选择，可打开 my.ini 找到以下字段进行配置：
 
  在`[client]`下添加
@@ -43,9 +46,6 @@ default-character-set = utf8mb4
  collation_server      = utf8mb4_unicode_ci
 ```
 **（`my.ini`一般位于安装目录的`data`文件夹下 配置完毕后请重启对应数据库服务）**
-
-- Mysql: <https://mirrors.tuna.tsinghua.edu.cn/mysql/downloads/MySQL-8.0/>
-- Mariadb: <https://mirrors.aliyun.com/mariadb/mariadb-10.8.2/winx64-packages/>
 
 ## Redis
 
