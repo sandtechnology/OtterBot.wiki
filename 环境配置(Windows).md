@@ -42,7 +42,7 @@ default-character-set = utf8mb4
  character_set_server  = utf8mb4
  collation_server      = utf8mb4_unicode_ci
 ```
-（`my.ini`一般位于安装目录的`data`文件夹下 配置完毕后请重启对应数据库服务）
+**（`my.ini`一般位于安装目录的`data`文件夹下 配置完毕后请重启对应数据库服务）**
 
 - Mysql: <https://mirrors.tuna.tsinghua.edu.cn/mysql/downloads/MySQL-8.0/>
 - Mariadb: <https://mirrors.aliyun.com/mariadb/mariadb-10.8.2/winx64-packages/>
