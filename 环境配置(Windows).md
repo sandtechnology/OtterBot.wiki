@@ -18,12 +18,16 @@
 ## MySQL
 
 可使用Mariadb**或**MySQL，Mariadb是MySQL的开源分支，更易于使用
+
 配置过程按安装程序提示操作即可，记得开启Networking（如果有），**开启UTF-8！**，不要开Remote access，记住你设置的Password！
+
 **如果选择安装了Mariadb，请参考 <https://blog.csdn.net/weixin_43639180/article/details/105801980> 设置环境变量，避免后续配置中提示mysql命令找不到**
 
 - Mariadb(推荐): <https://mirrors.aliyun.com/mariadb/mariadb-10.8.2/winx64-packages/mariadb-10.8.2-winx64.msi>
+
 （如果显示找不到，请打开<https://mirrors.aliyun.com/mariadb/>找版本号为10的文件夹进入，然后按上述链接进入对应下载目录，下载.msi结尾文件即可）
 - MySQL: <https://mirrors.ustc.edu.cn/mysql-ftp/Downloads/MySQLInstaller/mysql-installer-community-8.0.28.0.msi>
+
 （如果显示找不到，请在<https://mirrors.ustc.edu.cn/mysql-ftp/Downloads/MySQLInstaller/>下载mysql-installer-community开头，.msi结尾的，中间的版本8.0开头的文件）
 
 如果在安装过程中没有看见UTF-8的选择，可打开 `my.ini` 找到以下字段进行配置：
