@@ -1,6 +1,6 @@
 # Windows 下的环境配置
 
-需求系统：Windows 64位系统
+需求系统：Windows 64位系统 （以Server 2016为例）
 
 本环境配置不含 nginx，如果需要转发可自行探索 <https://nginx.org/en/download.html>
 
@@ -19,6 +19,7 @@
 
 可使用Mariadb**或**MySQL，Mariadb是MySQL的开源分支，更易于使用
 配置过程按安装程序提示操作即可，记得开启Networking（如果有），**开启UTF-8！**，不要开Remote access，记住你设置的Password！
+**如果选择安装了Mariadb，请参考 <https://blog.csdn.net/weixin_43639180/article/details/105801980> 设置环境变量，避免后续配置中提示mysql命令找不到**
 
 - Mariadb(推荐): <https://mirrors.aliyun.com/mariadb/mariadb-10.8.2/winx64-packages/mariadb-10.8.2-winx64.msi>
 （如果显示找不到，请打开<https://mirrors.aliyun.com/mariadb/>找版本号为10的文件夹进入，然后按上述链接进入对应下载目录，下载.msi结尾文件即可）
@@ -63,18 +64,18 @@ default-character-set = utf8mb4
 
 ## Python
 
-- 打开 cmd
 - 安装 Python 3.7.9 （<https://www.python.org/ftp/python/3.7.9/python-3.7.9-amd64.exe>）
 - 配置 Python 环境变量，在Path变量加入安装路径下的Scripts文件夹
+- 打开 cmd，执行下列命令
 - 配置镜像源：`pip config set global.index-url https://pypi.tuna.tsinghua.edu.cn/simple`
 - 安装Py虚拟环境：`python -m pip install --user virtualenv`
 - 安装Py虚拟环境封装：`python -m pip install --user virtualenvwrapper`
-- 重启 cmd
+- 关闭 cmd
 - 从Github下载獭窝文件：<https://github.com/Bluefissure/OtterBot/archive/refs/heads/master.zip>（或使用fastgit加速下载）
 - 解压，打开cmd并cd到解压目录
 - 创建虚拟环境：`virtualenv venv-ffxivbot-37`
 - 进入虚拟环境：`.\venv-ffxivbot-37\Scripts\activate`
-- 现在你的命令行应该有一个 `(venv-ffxivbot-37)` 的前缀，以后在启动时都需要先进入虚拟环境再启动，可自行研究创建包含上述指向脚本文件的内容快速启动獭窝
+- 现在你的命令行应该有一个 `(venv-ffxivbot-37)` 的前缀，以后在进行獭窝相关操作时都需要先进入虚拟环境，可自行研究创建包含上述指向脚本文件的内容快速启动獭窝
 - 打开 `requirements.txt` 删除 `uswgi` 那行依赖，并将 `feedparser` 的依赖的 `==` 改成 `>=`
 - 安装依赖：`pip install -r requirements.txt`
 - 安装余下獭爹没提到的依赖：`pip install selenium`
@@ -96,3 +97,4 @@ python manage.py loaddata db\Boss.json db\Job.json db\LuckData.json db\Monster.j
 - 机器人配置可以使用已有的配置 修改端口和IP即可
 - 你可以在后台直接添加机器人（编辑QQ_bot表）
 - 如果发现 /quest 返回的内容只有链接，请开启文本兼容（/bot txt）
+- **请做好安全工作，开启防火墙并只开启对外访问的网页端口（数据库一般会做防火墙配置，请禁用相关规则），避免被黑客入侵**
